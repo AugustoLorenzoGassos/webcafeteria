@@ -1,0 +1,37 @@
+{% extends 'core/base.html' %}
+{% block content %}
+{% load static %}
+
+    <section class="menu-section section-padding" id="section_3">
+        <div class="container">
+            <div class="row mt-5">
+                {% for menu in menus  %}
+                    <div class="col-lg-6 col-12 mb-4 mb-lg-0">
+                        <div class="menu-block-wrap mt-2">
+                            <div class="text-center mb-4 pb-lg-2">
+                                <em class="text-white">{{menu.title}}</em>
+                                <h4 class="text-white">{{menu.description}}</h4>
+                            </div>
+                            {% for food in menu.food_set.all  %}
+                                <div class="menu-block">
+                                    <div class="d-flex">
+                                        <h6>{{food.name}}</h6>
+                                        <span class="underline"></span>
+                                        <strong class="ms-auto">{{food.costo}}</strong>
+                                    </div>
+                                    <div class="border-top mt-2 pt-2">
+                                        <small>{{food.description}}</small>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            <h4 class="text-white">Costo: {{menu.cost_menu}}</h4>
+                            <a class="btn btn-primary" onclick="addCart({{ menu.id }});" >Agrega al carrito</a>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

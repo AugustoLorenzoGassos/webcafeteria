@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<section class="page-section cta">
+    <div class="container">
+      {% for itemmenu in menus %}
+        {% include "menu/menu.html" %}
+      {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

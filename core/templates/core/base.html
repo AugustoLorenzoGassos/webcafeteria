@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="">
+        <meta name="author" content="">
+
+        <title>Barista Cafe HTML CSS Template</title>
+
+        {% load static %}
+        <link href="{% static 'core/css/business-casual.css' %}" rel="stylesheet">
+
+        <!-- CSS FILES -->                
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,400;0,600;0,700;1,200;1,700&display=swap" rel="stylesheet">
+        <link href=" {% static 'core/css/bootstrap.min.css' %}" rel="stylesheet">
+        <link href=" {% static 'core/css/bootstrap-icons.css' %}" rel="stylesheet">
+        <link href=" {% static 'core/css/vegas.min.css' %}" rel="stylesheet">
+        <link href=" {% static 'core/css/tooplate-barista.css' %}" rel="stylesheet">
+        <!-- font awesome CSS v5.10.0 -->
+        <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+        <!--
+        Tooplate 2137 Barista Cafe
+        https://www.tooplate.com/view/2137-barista-cafe
+        Bootstrap 5 HTML CSS Template
+        -->
+    </head>
+    
+    <body>
+            
+            <main>
+                <nav class="navbar navbar-expand-lg">                
+                    <div class="container">
+                        <a class="navbar-brand d-flex align-items-center" href=" {% url 'core:home' %} ">
+                            <img src=" {% static 'core/images/coffee-beans.png' %}" class="navbar-brand-image img-fluid" alt="Barista Cafe Template">
+                            Barista
+                        </a>
+        
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+        
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <ul class="navbar-nav ms-lg-auto">
+                                <li class="nav-item {% if request.path == '/' %} active {% endif %}">
+                                    <a class="nav-link click-scroll" href="{% url 'core:home' %}">Home</a>
+                                </li>
+        
+                                <li class="nav-item {% if request.path == '/about/' %} active {% endif %}">
+                                    <a class="nav-link click-scroll" href=" {% url 'core:about' %}">About</a>
+                                </li>
+
+                                <li class="nav-item {% if request.path == '/menu/' %} active {% endif %}">
+                                    <a class="nav-link click-scroll" href=" {% url 'menus:menu' %} ">Our Menu</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link click-scroll" href="#section_4">Reviews</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link click-scroll" href="#section_5">Contact</a>
+                                </li>
+
+                                <li class="nav-item px-lg-4">
+                                    <a class="nav-link text-secondary" href="#" onclick="orderView();" >
+                                        <i class="fas fa-shopping-cart" style="padding:5px">   <span id="cart-badge" class="badge badge-danger ms-2">0</span> </i>
+                                    </a>
+                                </li>
+
+                            </ul>
+                            <div class="ms-lg-3">
+                                <a class="btn custom-btn custom-border-btn" href="reservation.html">
+                                    Reservation
+                                    <i class="bi-arrow-up-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                {% block content %}{% endblock %}
+
+                <footer class="site-footer">
+                    <div class="container">
+                        <div class="row">
+
+                            <div class="col-lg-4 col-12 me-auto">
+                                <em class="text-white d-block mb-4">Where to find us?</em>
+
+                                <strong class="text-white">
+                                    <i class="bi-geo-alt me-2"></i>
+                                    Bandra West, Mumbai, Maharashtra 400050, India
+                                </strong>
+
+                                <ul class="social-icon mt-4">
+                                    <li class="social-icon-item">
+                                        <a href="#" class="social-icon-link bi-facebook">
+                                        </a>
+                                    </li>
+        
+                                    <li class="social-icon-item">
+                                        <a href="https://x.com/minthu" target="_new" class="social-icon-link bi-twitter">
+                                        </a>
+                                    </li>
+
+                                    <li class="social-icon-item">
+                                        <a href="#" class="social-icon-link bi-whatsapp">
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="col-lg-3 col-12 mt-4 mb-3 mt-lg-0 mb-lg-0">
+                                <em class="text-white d-block mb-4">Contact</em>
+
+                                <p class="d-flex mb-1">
+                                    <strong class="me-2">Phone:</strong>
+                                    <a href="tel: 305-240-9671" class="site-footer-link">
+                                        (65) 
+                                        305 2409 671
+                                    </a>
+                                </p>
+
+                                <p class="d-flex">
+                                    <strong class="me-2">Email:</strong>
+
+                                    <a href="mailto:info@yourgmail.com" class="site-footer-link">
+                                        hello@barista.co
+                                    </a>
+                                </p>
+                            </div>
+
+
+                            <div class="col-lg-5 col-12">
+                                <em class="text-white d-block mb-4">Opening Hours.</em>
+
+                                <ul class="opening-hours-list">
+                                    <li class="d-flex">
+                                        Monday - Friday
+                                        <span class="underline"></span>
+
+                                        <strong>9:00 - 18:00</strong>
+                                    </li>
+
+                                    <li class="d-flex">
+                                        Saturday
+                                        <span class="underline"></span>
+
+                                        <strong>11:00 - 16:30</strong>
+                                    </li>
+
+                                    <li class="d-flex">
+                                        Sunday
+                                        <span class="underline"></span>
+
+                                        <strong>Closed</strong>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="col-lg-8 col-12 mt-4">
+                                <p class="copyright-text mb-0">Copyright © Barista Cafe 2048 
+                                    - Design: <a rel="sponsored" href="https://www.tooplate.com" target="_blank">Tooplate</a></p>
+                            </div>
+                    </div>
+                </footer>
+            </main>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src=" {% static 'core/js/jquery.min.js' %}"></script>
+        <script src=" {% static 'core/js/bootstrap.min.js' %}"></script>
+        <script src=" {% static 'core/js/jquery.sticky.js' %}"></script>
+        <script src=" {% static 'core/js/click-scroll.js' %}"></script>
+        <script src=" {% static 'core/js/vegas.min.js' %}"></script>
+        <script src=" {% static 'core/js/custom.js' %}"></script>
+
+    </body>
+
+    <footer>
+        <p class="m-0 mbt1">&copy; Barista Café <span id="year"></span></p>
+    </footer>
+
+    <form id="data_form" action="{% url 'menus:order_request' %}" method="post" >
+        {% csrf_token %}
+        <input type="hidden" name="data_order" id="data_order" />
+    </form>
+
+    <script>
+
+        $("#year").text(new Date().getFullYear());    
+
+        if (localStorage.getItem('cart') === null) {
+            localStorage.clear(); 
+            var cart = {};
+        } else {
+            cart = JSON.parse(localStorage.getItem('cart')); 
+            showBadgeCart(); 
+        }
+        
+        function showBadgeCart(){
+            var totalItems = 0; 
+            for (var item in cart) {
+                totalItems += parseInt(cart[item]); 
+            }
+            const cartBadge = document.getElementById('cart-badge'); 
+            cartBadge.innerText = totalItems.toString(); 
+        }    
+
+        function addCart(id) {
+            if (cart[id] != undefined) {
+                cart[id] += 1; 
+            } else {
+                cart[id] = 1; 
+            }
+            localStorage.setItem('cart', JSON.stringify(cart)); 
+            showBadgeCart(); 
+        }
+
+        function orderView() {    
+            cart_str = localStorage.getItem('cart');       
+            const dataOrder = document.getElementById('data_order');
+            const dataForm = document.getElementById('data_form');
+            dataOrder.value = cart_str;
+            dataForm.submit(); 
+        }
+
+    </script>
+
+    {% block contentJS %} {% endblock %}
+
+</html>
+

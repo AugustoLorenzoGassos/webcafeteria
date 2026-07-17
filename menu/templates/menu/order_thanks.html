@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block content %}
+{% load static %}  
+
+    <section class="menu-section section-padding mt-5" id="section_3">
+        <div class="container">              
+            <div class="row mt-2">                       
+                <div class="col-md-9 mx-auto mb-1">
+                    <h1 class="text-white">Gracias por su compra</h1>                
+                </div>
+            </div>    
+        </div>
+    </section>
+    
+{% endblock  %}
+{% block contentJS %}
+  <script>
+    cart = {};
+    localStorage.clear();
+    showBadgeCart();
+  </script>
+{% endblock contentJS %}
